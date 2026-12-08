@@ -20,7 +20,7 @@
 <style>
   /* =====================================================================
      Page d'accueil de l'appli des gardes (CIS Pont-de-Veyle, gardes 1 à 4).
-     À adapter : les adresses APPLI_GARDE2 / APPLI_CIS ci-dessous (finissent par /exec).
+     À adapter : l'adresse APPLI ci-dessous (finit par /exec).
      ===================================================================== */
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: #f4f2ee; color: #1f1f1f;
@@ -94,24 +94,14 @@
 <div class="fleche" id="fleche" aria-hidden="true">⬇</div>
 
 <script>
-  // ⚠️ Adresses des applis Apps Script (Déployer > Gérer les déploiements > URL, finit par /exec) :
-  // - l'appli actuelle de la garde 2 (jusqu'au 31/12/2026) ;
-  // - l'appli du centre (4 gardes, 2027). Ses liens personnels portent « app=cis » ;
-  //   à partir du 01/01/2027, tout le monde y est envoyé, liens de la garde 2 compris.
-  var APPLI_GARDE2 = 'https://script.google.com/macros/s/AKfycbwpIyCy0A3Ta9x4ngabuCdxUzUdCmAObEMvOxJlVT-rvasCyHAT_JcDlLTrEcpRVU17/exec';
-  var APPLI_CIS = 'https://script.google.com/macros/s/AKfycbySx_wRAFeOJjLVCztmnk_CR0OthVvWim6jBWAQ_qvK8gJrna6igbylEngSS-SUjUhgGQ/exec';
-  var BASCULE = '2027-01-01';
+  // ⚠️ Adresse de l'appli Apps Script du centre (Déployer > Gérer les déploiements > URL, finit par /exec).
+  // Après une mise à jour du code : « Nouvelle version » sur le même déploiement, l'adresse ne change pas.
+  var APPLI = 'https://script.google.com/macros/s/AKfycbySx_wRAFeOJjLVCztmnk_CR0OthVvWim6jBWAQ_qvK8gJrna6igbylEngSS-SUjUhgGQ/exec';
 
   function lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
   var params = new URLSearchParams(location.search);
-  if (params.get('app')) ecrire('garde-app', params.get('app').replace(/[^a-z0-9]/gi, ''));
-  function adresseAppli() {
-    var t = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
-    var auj = t.getFullYear() + '-' + p(t.getMonth() + 1) + '-' + p(t.getDate());
-    return (lire('garde-app') === 'cis' || auj >= BASCULE) ? APPLI_CIS : APPLI_GARDE2;
-  }
   var id = (params.get('id') || lire('garde2-id') || '').replace(/[^A-Za-z0-9]/g, '');
   if (id) ecrire('garde2-id', id);
 
@@ -124,7 +114,7 @@
     document.getElementById('guide').style.display = 'none';
     document.getElementById('fleche').style.display = 'none';
     var f = document.getElementById('cadre');
-    f.src = adresseAppli() + '?id=' + encodeURIComponent(id);
+    f.src = APPLI + '?id=' + encodeURIComponent(id);
     f.style.display = 'block';
   }
 
@@ -152,14 +142,13 @@
     var m = v.match(/[?&]id=([A-Za-z0-9]+)/) || v.trim().match(/^([A-Za-z0-9]{8,})$/);
     if (!m) { alert('Ce lien ne contient pas ton code personnel (?id=…).'); return; }
     id = m[1]; ecrire('garde2-id', id);
-    if (/[?&]app=cis/.test(v)) ecrire('garde-app', 'cis');
     document.getElementById('sansLien').style.display = 'none';
     ouvrirAppli();
   };
   document.getElementById('installer').onclick = function () { if (invite) invite.prompt(); };
   document.getElementById('continuer').onclick = function () { ecrire('garde2-sans-installer', '1'); ouvrirAppli(); };
   document.getElementById('copier').onclick = function () {
-    var lien = location.origin + location.pathname + '?id=' + id + (lire('garde-app') === 'cis' ? '&app=cis' : '');
+    var lien = location.origin + location.pathname + '?id=' + id;
     if (navigator.clipboard) navigator.clipboard.writeText(lien).then(function () { alert('Lien copié : colle-le dans Safari.'); });
     else prompt('Copie ce lien et colle-le dans Safari :', lien);
   };
