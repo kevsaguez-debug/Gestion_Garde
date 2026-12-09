@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tuto chefs de garde et admin · Appli des gardes</title>
+<meta name="theme-color" content="#a51d1d">
+<link rel="icon" type="image/png" href="../icone-192.png">
+<link rel="stylesheet" href="aide.css">
+</head>
+<body>
+<header class="titre" style="background:#1f1f1f;border-bottom:6px solid #a51d1d">
+  <div class="centre">CIS Pont-de-Veyle · Appli des gardes</div>
+  <h1>Tuto chefs de garde, adjoints et admin</h1>
+  <p>Gérer sa garde depuis l'appli, puis le tableur pour les super admins.</p>
+</header>
+<main>
+  <p class="sans-impression"><a href="./">← Tous les tutos</a> · <a href="tuto-chefs.pdf">Télécharger en PDF</a></p>
+
+  <nav class="sommaire">
+    <b>Sommaire</b>
+    <ol>
+      <li><a href="#qui">Qui gère quoi</a></li>
+      <li><a href="#accueil">L'accueil d'un chef</a></li>
+      <li><a href="#tableau">Le tableau de bord</a></li>
+      <li><a href="#valider">Valider un renfort</a></li>
+      <li><a href="#pourqqn">Déclarer pour quelqu'un</a></li>
+      <li><a href="#ajouter-renfort">Ajouter un renfort soi-même</a></li>
+      <li><a href="#equipe">Mon équipe : les agents</a></li>
+      <li><a href="#fiche">La fiche d'un agent</a></li>
+      <li><a href="#indispo">Arrêt, blessure : indisponibilité</a></li>
+      <li><a href="#nouveau">Nouvel agent et envoi du lien</a></li>
+      <li><a href="#trinomes">Les trinômes</a></li>
+      <li><a href="#reglages">Les réglages de la garde</a></li>
+      <li><a href="#journal">Journal et ISP</a></li>
+      <li><a href="#mails">Qui reçoit quel e-mail</a></li>
+      <li><a href="#admin">Super admin : le tableur</a></li>
+      <li><a href="#effectif">L'onglet Effectif</a></li>
+      <li><a href="#menus">Le menu 🚒 Planning</a></li>
+      <li><a href="#agenda-admin">Google Agenda : dépannage</a></li>
+    </ol>
+  </nav>
+
+  <div class="encart">Tout ce que fait un agent (absence, renfort, agenda) est expliqué dans le <a href="agent.html">tuto agents</a>. Les captures montrent une <b>équipe fictive</b>.</div>
+
+  <h2 id="qui">1. Qui gère quoi</h2>
+  <div class="etape seul"><div>
+    <table>
+      <tr><th>Qui</th><th>Dans l'appli</th></tr>
+      <tr><td><b>Chef de garde</b> et <b>adjoint</b></td><td>Leur garde : tableau de bord, renforts à valider, déclarer pour quelqu'un, agents, trinômes, réglages, ISP.</td></tr>
+      <tr><td><b>Super admin</b></td><td>Les 4 gardes et le « Hors garde », plus le choix du chef et de l'adjoint, et l'activation d'une garde. Accès au tableur principal.</td></tr>
+      <tr><td><b>Agent</b></td><td>Ses gardes, ses absences, les renforts, son agenda.</td></tr>
+    </table>
+    <p>Le chef et l'adjoint sont indiqués dans l'onglet <b>Effectif</b>, colonne <b>Rôle</b> (voir <a href="#effectif">§ 16</a>). Les deux ont exactement les mêmes droits sur leur garde.</p>
+  </div></div>
+
+  <h2 id="accueil">2. L'accueil d'un chef</h2>
+  <div class="etape"><div>
+    <p>Même accueil qu'un agent, avec deux boutons noirs en plus :</p>
+    <ul class="pas">
+      <li><span class="bouton noir">Tableau de bord</span> : ce qui demande ton attention (le chiffre = renforts à valider) ;</li>
+      <li><span class="bouton noir">Mon équipe</span> : agents, trinômes, réglages, journal.</li>
+    </ul>
+    <p>Un super admin voit « Super admin » sous son nom et peut passer d'une garde à l'autre avec les pastilles <b>Garde 1 · Garde 2…</b> en haut de chaque écran.</p>
+  </div><figure><img src="img/c01-accueil-chef.jpg" alt="Accueil d'un chef" loading="lazy"><figcaption>Accueil d'un chef</figcaption></figure></div>
+
+  <h2 id="tableau">3. Le tableau de bord</h2>
+  <div class="etape"><div>
+    <ul class="pas">
+      <li>Trois compteurs : gardes <b>non remplacées</b>, gardes <b>sous-armées</b>, déclarations du mois.</li>
+      <li><b>🔄 Recalculer</b> : après une modification faite à la main dans le tableur (surtout sur téléphone, où le menu n'existe pas). L'appli est à jour tout de suite, les tableurs en 2 ou 3 minutes.</li>
+      <li><b>Jours d'AST1 à confirmer</b> : apparaît tant que tu n'as pas validé les AST1 de semaine dans les Réglages.</li>
+      <li><b>Renforts à valider</b> (voir § 4).</li>
+      <li><b>À traiter</b> : absences sans remplaçant (point rouge), gardes sous-armées (point orange). <b>Voir</b> ouvre la garde.</li>
+      <li><b>Dernières déclarations</b> de la garde.</li>
+    </ul>
+    <p>En bas : <span class="bouton">Déclarer pour quelqu'un</span>, <span class="bouton noir">Mon équipe</span>, le planning du mois, les renforts, les ISP, et le lien du tableur de la garde (lecture seule).</p>
+  </div><figure><img src="img/c02-tableau-bord.jpg" alt="Tableau de bord" loading="lazy"><figcaption>Tableau de bord</figcaption></figure></div>
+
+  <h2 id="valider">4. Valider un renfort</h2>
+  <div class="etape"><div>
+    <p>Quand un agent se propose sur une place libre de ta garde, tu reçois un e-mail et la proposition apparaît dans <b>Renforts à valider</b>, avec ses compétences.</p>
+    <ul class="pas">
+      <li><span class="bouton">Valider</span> : il passe au planning à la place libre. <b>Il reçoit un e-mail</b> qui lui dit qu'il est bien d'astreinte (AST n), de garde postée, ou en renfort.</li>
+      <li><span class="bouton blanc">Refuser</span> : il reçoit aussi un e-mail.</li>
+    </ul>
+  </div><figure><img src="img/c03-renfort-a-valider.jpg" alt="Renfort à valider" loading="lazy"><figcaption>Renforts à valider</figcaption></figure></div>
+
+  <h2 id="pourqqn">5. Déclarer une absence pour quelqu'un</h2>
+  <div class="etape"><div>
+    <p>Un agent t'appelle au lieu de passer par l'appli ? <span class="bouton">Déclarer pour quelqu'un</span> (tableau de bord) :</p>
+    <ol class="pas">
+      <li>choisis la garde ;</li>
+      <li>choisis <b>qui est absent</b> ;</li>
+      <li>puis comme un agent : toute la garde ou une partie, le remplaçant (ou « Pas encore trouvé »), <span class="bouton">Valider</span>.</li>
+    </ol>
+    <p>Pour annuler : <span class="bouton blanc">Mes déclarations</span>, qui montre aussi toutes les déclarations à venir de ta garde.</p>
+  </div><figure><img src="img/c04-qui-est-absent.jpg" alt="Qui est absent" loading="lazy"><figcaption>Qui est absent ?</figcaption></figure></div>
+
+  <h2 id="ajouter-renfort">6. Ajouter un renfort soi-même</h2>
+  <div class="etape"><div>
+    <p>Dans <span class="bouton blanc">➕ Renforts</span>, la rubrique <b>Ma garde · places libres</b> liste les trous de tes trinômes.</p>
+    <ol class="pas">
+      <li><span class="bouton blanc">Ajouter</span> sur une place libre ;</li>
+      <li>choisis un agent libre ce jour-là (ses compétences sont indiquées).</li>
+    </ol>
+    <p>Ajouté par toi = <b>validé directement</b>, et l'agent reçoit l'e-mail de confirmation. Pense à l'appeler avant !</p>
+  </div><figure><img src="img/c05-renforts-chef.jpg" alt="Renforts côté chef" loading="lazy"><figcaption>Ma garde · places libres</figcaption></figure></div>
+
+  <h2 id="equipe" class="saut">7. Mon équipe : les agents</h2>
+  <div class="etape"><div>
+    <p>Onglet <b>Agents</b> : titulaires, stagiaires et ISP de la garde, avec grade, fonction, permis et compétences. Le chef et l'adjoint sont sur fond gris.</p>
+    <p>En bas, <b>Changements prévus</b> : les changements datés (changement de garde, départ…), que tu peux <b>Annuler</b>.</p>
+    <p>Touche un agent pour ouvrir sa fiche, ou <span class="bouton">+ Ajouter un agent</span>.</p>
+  </div><figure><img src="img/c06-equipe.jpg" alt="Mon équipe" loading="lazy"><figcaption>Mon équipe · Agents</figcaption></figure></div>
+
+  <h2 id="fiche">8. La fiche d'un agent</h2>
+  <div class="etape"><div>
+    <ul class="pas">
+      <li><b>Grade, fonction, permis</b> : choisir une fonction ou un permis coche les compétences qui vont avec.</li>
+      <li><b>Compétences</b> : elles comptent pour l'armement des engins et les remplacements. Cocher une compétence coche aussi ce qu'elle inclut (COD6 → COD1 → COD0, CA FPTSR → CA VSAV → Chef d'équipe).</li>
+      <li><b>Stagiaire</b> : pas compté dans l'armement.</li>
+      <li><b>Remarque</b> : visible par les chefs (« formation COD2 prévue en mai »…).</li>
+      <li><b>Garde</b> : pour un changement de garde ou un départ (« Parti »). Un champ <b>À partir du</b> apparaît : vide = tout de suite, sinon le changement est appliqué automatiquement à la date.</li>
+    </ul>
+    <div class="encart avert">Quand un agent change de garde, il <b>sort de son trinôme</b>, de son rôle et des prévenus de l'ancienne garde. Dans la nouvelle, il est hors trinôme (DISPO) jusqu'à ce qu'on le place (§ 11).</div>
+    <p><span class="bouton">Enregistrer</span>, puis le planning se met à jour. Un chef ne peut changer de garde que les agents de sa propre garde.</p>
+  </div><figure><img src="img/c07-fiche.jpg" alt="Fiche agent" loading="lazy"><figcaption>Fiche agent</figcaption></figure></div>
+
+  <h2 id="indispo">9. Arrêt, blessure : indisponibilité</h2>
+  <div class="etape seul"><div>
+    <p>En bas de la fiche, <b>Indisponibilité</b> : indique <b>Du</b> et <b>Au</b> (même approximatif), puis <span class="bouton blanc">Déclarer indisponible</span>.</p>
+    <ul class="pas">
+      <li>ses gardes de la période passent <b>« à remplacer »</b> dans le tableau de bord ;</li>
+      <li>il n'est plus proposé en remplacement ni en renfort ces jours-là ;</li>
+      <li><b>le motif n'est jamais demandé ni noté</b> ;</li>
+      <li><b>Changer la fin</b> pour prolonger ou raccourcir, <b>Supprimer</b> si c'était une erreur.</li>
+    </ul>
+  </div></div>
+
+  <h2 id="nouveau">10. Nouvel agent et envoi du lien</h2>
+  <div class="etape"><div>
+    <ol class="pas">
+      <li><span class="bouton">+ Ajouter un agent</span> : nom, prénom, grade, garde, fonction, permis, compétences.</li>
+      <li><span class="bouton">Ajouter à l'effectif</span>.</li>
+      <li><span class="bouton">📱 Lui envoyer son lien de l'appli</span>.</li>
+    </ol>
+    <p>Pour un agent déjà inscrit : bouton <b>📱 Envoyer son lien de l'appli</b> en bas de sa fiche.</p>
+  </div><figure><img src="img/c08-nouvel-agent.jpg" alt="Nouvel agent" loading="lazy"><figcaption>Nouvel agent</figcaption></figure></div>
+  <div class="etape"><div>
+    <p>Le lien est <b>son identité</b> dans l'appli : envoie-le en <b>message privé</b> (SMS, WhatsApp), jamais dans un groupe.</p>
+    <p><b>Lien perdu ou partagé ?</b> <i>Créer un nouveau lien</i> : l'ancien ne marche plus. L'agent réinstalle l'appli (et son abonnement d'agenda iPhone, s'il en a un).</p>
+  </div><figure><img src="img/c09-lien.jpg" alt="Envoyer le lien" loading="lazy"><figcaption>Envoyer le lien personnel</figcaption></figure></div>
+
+  <h2 id="trinomes" class="saut">11. Les trinômes</h2>
+  <div class="etape"><div>
+    <p>Onglet <b>Trinômes</b> : la composition <b>en cours</b> et celles <b>à venir</b> (arrivée, départ, changement de garde prévu).</p>
+    <p><span class="bouton">Modifier les trinômes à partir d'une date</span> :</p>
+    <ol class="pas">
+      <li>choisis la date <b>À partir du</b> (aujourd'hui = tout de suite) ;</li>
+      <li>pour T1, T2, T3 : le <b>nom affiché</b>, puis les membres, <b>chef d'agrès en premier</b> ;</li>
+      <li><span class="bouton">Enregistrer</span>.</li>
+    </ol>
+    <p>Les gardes <b>avant</b> cette date ne changent jamais. La rotation AST1 / AST2 / AST3 ne change pas : seuls les noms changent.</p>
+    <p>Les agents de la garde qui ne sont dans aucun trinôme apparaissent en <span class="tag dispo">DISPO</span> (en plus, hors trinôme).</p>
+    <p>Une composition <b>à venir</b> se supprime avec <i>Supprimer cette composition</i>. Si elle vient d'un changement de garde prévu, annule plutôt ce changement dans <b>Agents › Changements prévus</b>.</p>
+  </div><figure><img src="img/c10-trinomes.jpg" alt="Trinômes" loading="lazy"><figcaption>Trinômes</figcaption></figure></div>
+  <div class="etape"><div>
+    <div class="encart">Dans le tableur, le trinôme de chacun est aussi dans <b>Effectif › Trinôme</b> (T1, T2, T3). Les deux sont toujours d'accord : l'appli écrit dans Effectif.</div>
+  </div><figure><img src="img/c11-trinomes-edition.jpg" alt="Modifier les trinômes" loading="lazy"><figcaption>Nouveaux trinômes</figcaption></figure></div>
+
+  <h2 id="reglages">12. Les réglages de la garde</h2>
+  <div class="etape"><div>
+    <ul class="pas">
+      <li><b>Stagiaire par défaut</b> : le stagiaire mis sur toutes les gardes (un stagiaire de la garde).</li>
+      <li><b>Prévenus des absences</b> : coche qui reçoit un e-mail à chaque absence ou renfort de la garde. « Pas d'adresse dans l'effectif » = cette personne ne reçoit rien tant que son adresse n'est pas notée.</li>
+      <li><b>AST1 en semaine</b> : quel trinôme fait l'AST1 le mardi, le mercredi et le jeudi soir (trois trinômes différents). Le lundi et le week-end tournent tout seuls.</li>
+      <li><b>Point de départ des rotations</b> (repliable) : rarement utile.</li>
+      <li><b>Super admin</b> : chef de garde, adjoint (des agents de la garde), et garde active ou non.</li>
+    </ul>
+    <div class="encart avert">Changer l'AST1 ou le stagiaire recalcule <b>toute l'année</b>, mois passés compris.</div>
+  </div><figure><img src="img/c12-reglages.jpg" alt="Réglages" loading="lazy"><figcaption>Réglages</figcaption></figure></div>
+
+  <h2 id="journal">13. Journal et infirmiers (ISP)</h2>
+  <div class="etape"><div>
+    <p><b>Journal</b> : les dernières modifications de la garde (qui, quand, quoi). Le journal complet est dans l'onglet <b>Historique</b> du tableur.</p>
+    <p><b>🩺 Infirmiers (ISP)</b> (tableau de bord) : choisis l'ISP, puis <b>+</b> sur les gardes où il est disponible. <b>✕</b> pour le retirer. Les ISP peuvent aussi se mettre disponibles eux-mêmes.</p>
+  </div><figure><img src="img/c14-isp-chef.jpg" alt="ISP côté chef" loading="lazy"><figcaption>Infirmiers (ISP)</figcaption></figure></div>
+
+  <h2 id="mails">14. Qui reçoit quel e-mail</h2>
+  <div class="etape seul"><div>
+    <table>
+      <tr><th>Événement</th><th>E-mail à</th></tr>
+      <tr><td>Absence, échange, annulation, indisponibilité</td><td>Les <b>prévenus des absences</b> de la garde</td></tr>
+      <tr><td>Renfort proposé par un agent</td><td>Les prévenus de la garde concernée</td></tr>
+      <tr><td>Renfort validé, refusé, ou ajouté par le chef</td><td>L'<b>agent concerné</b></td></tr>
+      <tr><td>ISP qui se met disponible ou se retire</td><td>Les prévenus de la garde</td></tr>
+      <tr><td>Fiche, nouvel agent, trinômes ou réglages modifiés par un chef</td><td>Les <b>super admins</b></td></tr>
+      <tr><td>Planning qui change</td><td>Personne : les agendas se mettent à jour sans e-mail</td></tr>
+    </table>
+    <p>Les adresses viennent toutes de <b>Effectif › Mail</b>. Paramètres › « Copie de toutes les notifications au super admin » = Oui : les super admins reçoivent aussi les absences de toutes les gardes.</p>
+  </div></div>
+
+  <h2 id="admin" class="saut">15. Super admin : le tableur</h2>
+  <div class="etape seul"><div>
+    <p>Le tableur principal contient <b>toutes les gardes</b> : il est réservé aux super admins. Chefs et agents passent par l'appli ; chaque garde a aussi son <b>tableur de garde</b> en lecture seule (lien dans le tableau de bord).</p>
+    <table>
+      <tr><th>Onglet</th><th>Rôle</th></tr>
+      <tr><td><b>Janvier … Décembre</b></td><td>Le planning, recalculé automatiquement : ne pas modifier à la main.</td></tr>
+      <tr><td><b>Remplacements</b></td><td>Une ligne par absence, échange, renfort, ISP. L'appli l'écrit ; on peut aussi y saisir à la main (seul onglet modifiable quand le fichier est verrouillé 🔒). Colonne « Vérification » : ✅ OK, ⚠ alerte, ⛔ non remplacé.</td></tr>
+      <tr><td><b>Effectif</b></td><td>Tous les agents : <b>la source unique</b> (voir § 16).</td></tr>
+      <tr><td><b>Mouvements</b></td><td>Changements datés (garde, trinôme, grade, permis, fonction, stagiaire), appliqués automatiquement chaque nuit à leur date.</td></tr>
+      <tr><td><b>Calendrier</b></td><td>Une ligne par jour : date + n° de la garde de service, férié, note.</td></tr>
+      <tr><td><b>Indisponibilités</b></td><td>Arrêts déclarés (sans motif).</td></tr>
+      <tr><td><b>Historique</b></td><td>Journal de toutes les modifications.</td></tr>
+      <tr><td><b>Paramètres</b></td><td>Super admins (noms séparés par des virgules), copie des notifications, adresse de l'appli, case « 🔄 Recalculer tout maintenant » (utile sur iPhone).</td></tr>
+      <tr><td><b>Compteurs</b></td><td>Par garde : équité des trinômes (rotation AST, heures postées) et bilan individuel (heures prévues, remplacées, effectuées, taux de présence).</td></tr>
+      <tr><td><i>Gardes, Trinômes</i> (masqués)</td><td>Garde active, rotation AST1, lien du tableur de garde ; historique des trinômes, calculé. Ne pas modifier.</td></tr>
+    </table>
+  </div></div>
+
+  <h2 id="effectif">16. L'onglet Effectif</h2>
+  <div class="etape seul"><div>
+    <table>
+      <tr><th>Colonne</th><th>Valeurs</th></tr>
+      <tr><td><b>Garde</b></td><td>1 à 4, ou Hors garde, En disponibilité, SPP, Chef de centre, Adjoint, SSSM, <b>Parti</b> (garde l'historique, disparaît des listes).</td></tr>
+      <tr><td>Grade, Nom, Permis, Fonction</td><td>Le nom s'écrit « NOM Prénom ». Le menu « Cocher les compétences d'après Permis / Fonction » coche les cases correspondantes.</td></tr>
+      <tr><td>Stagiaire, compétences (cases)</td><td>Les cases font foi pour le planning et l'appli.</td></tr>
+      <tr><td><b>Mail</b></td><td>L'adresse de l'agent (écrite par l'appli quand il active Google Agenda, ou à la main).</td></tr>
+      <tr><td><b>Agenda Google</b></td><td>Cochée = ses gardes arrivent dans son Google Agenda. Décocher = désinscrire.</td></tr>
+      <tr><td><b>Trinôme</b></td><td>T1, T2 ou T3 dans sa garde. Vide = hors trinôme (DISPO). Effet immédiat.</td></tr>
+      <tr><td><b>Rôle</b></td><td>Chef de garde, Adjoint (ils gèrent la garde dans l'appli) ou Stagiaire de garde (stagiaire par défaut).</td></tr>
+      <tr><td><b>Prévenu des absences</b></td><td>Cochée = e-mail à chaque absence ou renfort de sa garde.</td></tr>
+    </table>
+    <div class="encart avert">Changer la <b>Garde</b> d'un agent à la main vide automatiquement son Trinôme, son Rôle et « Prévenu » (il quitte son ancienne garde). Un changement <b>à une date</b> se fait dans l'appli (fiche agent) ou dans l'onglet Mouvements.</div>
+    <p>Toute modification d'Effectif recalcule le planning (1 à 2 minutes). Une modification de Mail ou Agenda Google ne relance que les agendas.</p>
+  </div></div>
+
+  <h2 id="menus">17. Le menu 🚒 Planning</h2>
+  <div class="etape seul"><div>
+    <p>Dans le tableur, sur ordinateur (le menu n'existe pas dans l'appli Google Sheets du téléphone : utilise alors le bouton 🔄 Recalculer de l'appli). Certains menus sont réservés au <b>propriétaire</b> du fichier.</p>
+    <table>
+      <tr><th>Menu</th><th>À quoi ça sert</th></tr>
+      <tr><td>Générer toute l'année · Mettre à jour le mois affiché</td><td>Recalcul complet, ou du mois ouvert. Normalement automatique.</td></tr>
+      <tr><td>🔒 Verrouiller · 🔓 Déverrouiller</td><td>Verrouillé : seul l'onglet Remplacements reste modifiable à la main.</td></tr>
+      <tr><td>☑️ Cocher les compétences d'après Permis / Fonction</td><td>Coche les cases d'après les codes.</td></tr>
+      <tr><td>🔁 Appliquer les mouvements arrivés à échéance</td><td>Normalement fait chaque nuit.</td></tr>
+      <tr><td>📄 Créer / mettre à jour les tableurs par garde</td><td>Un tableur en lecture seule par garde active.</td></tr>
+      <tr><td>📱 Liens personnels · Régénérer le lien d'une personne</td><td>La liste des liens, ou un nouveau lien (l'ancien ne marche plus).</td></tr>
+      <tr><td>📅 Google Agenda : synchroniser maintenant</td><td>Met à jour les agendas sans attendre.</td></tr>
+      <tr><td>📅 Retirer une adresse refusée · Débloquer une adresse</td><td>Voir § 18.</td></tr>
+    </table>
+  </div></div>
+
+  <h2 id="agenda-admin">18. Google Agenda : dépannage</h2>
+  <div class="etape seul"><div>
+    <ul class="pas">
+      <li>Les gardes sont envoyées comme invitations, <b>sans e-mail</b>, depuis un agenda « Gardes · … (synchro) » du propriétaire du fichier, masqué chez lui.</li>
+      <li><b>Un agent ne voit rien</b> : vérifier l'adresse (Effectif › Mail) et le réglage « Ajouter les invitations : De tout le monde » (voir le tuto agents).</li>
+      <li><b>Tu reçois des messages d'erreur « adresse introuvable »</b> : menu <i>Retirer une adresse refusée</i>. L'adresse est effacée de l'effectif et bloquée.</li>
+      <li><b>L'agent a corrigé son adresse et elle est refusée</b> : menu <i>Débloquer une adresse</i>.</li>
+      <li>Sur le compte du propriétaire, désactiver « Ajouter automatiquement des visioconférences Google Meet » (Google Agenda › Paramètres › Général › Paramètres des événements).</li>
+    </ul>
+  </div></div>
+
+  <p class="pied">Appli des gardes · CIS Pont-de-Veyle<span class="sans-impression"> · <a href="agent.html">Tuto agents</a></span></p>
+</main>
+</body>
+</html>

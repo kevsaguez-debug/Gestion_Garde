@@ -1,0 +1,63 @@
+/* Tutos de l'appli des gardes : lisibles sur téléphone, imprimables en PDF (A4). */
+:root { --rouge: #a51d1d; --fond: #f4f2ee; --texte: #1f1f1f; --doux: #5c5853; --ligne: #e3dfd8; --carte: #fff; --info: #eef3fd; --avert: #fff4d6; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--rouge); }
+header.titre { background: var(--rouge); color: #fff; padding: calc(env(safe-area-inset-top) + 22px) 16px 22px; }
+header.titre .centre { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+header.titre h1 { margin: 6px 0 4px; font-size: 28px; line-height: 1.15; }
+header.titre p { margin: 0; opacity: .92; }
+main { max-width: 880px; margin: 0 auto; padding: 8px 16px 40px; }
+nav.sommaire { background: var(--carte); border-radius: 16px; padding: 14px 18px; margin: 16px 0; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+nav.sommaire b { display: block; margin-bottom: 6px; }
+nav.sommaire ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 28px; }
+nav.sommaire li { break-inside: avoid; margin: 2px 0; }
+h2 { font-size: 22px; margin: 34px 0 10px; padding-left: 10px; border-left: 5px solid var(--rouge); line-height: 1.2; }
+h3 { font-size: 17px; margin: 18px 0 6px; }
+.etape { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 22px; align-items: start; margin: 12px 0 18px; }
+.etape.seul { grid-template-columns: 1fr; }
+.etape > div > :first-child { margin-top: 0; }
+figure { margin: 0; }
+figure img { width: 100%; display: block; border-radius: 22px; border: 6px solid #1f1f1f; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+figcaption { font-size: 13px; color: var(--doux); text-align: center; margin-top: 6px; }
+ol.pas, ul.pas { padding-left: 22px; margin: 8px 0; }
+ol.pas li, ul.pas li { margin: 6px 0; }
+.bouton { display: inline-block; background: var(--rouge); color: #fff; border-radius: 8px; padding: 0 7px; font-weight: 600; font-size: .92em; white-space: nowrap; }
+.bouton.blanc { background: #fff; color: var(--texte); border: 1px solid #cfc9c0; }
+.bouton.noir { background: #1f1f1f; }
+.encart { background: var(--info); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+.encart.avert { background: var(--avert); }
+.encart.ok { background: #e4f6e8; }
+table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; margin: 10px 0; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--ligne); }
+th { background: #efebe5; font-size: 14px; }
+.tag { display: inline-block; border-radius: 6px; padding: 0 6px; font-size: 13px; font-weight: 700; color: #fff; }
+.tag.ast1 { background: #1d4fa5; } .tag.ast2 { background: #3b78d8; } .tag.ast3 { background: #7d9fd8; } .tag.poste { background: #f3c623; color: #3a2a00; }
+.tag.dispo { background: #1e9e3e; } .tag.isp { background: #b0306f; } .tag.stag { background: #2e8b45; }
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0; }
+.carte-lien { display: flex; flex-direction: column; gap: 6px; background: #fff; border-radius: 16px; padding: 18px; text-decoration: none; color: var(--texte); box-shadow: 0 1px 2px rgba(0,0,0,.06); border-top: 6px solid var(--rouge); }
+.carte-lien b { font-size: 20px; }
+.carte-lien span { color: var(--doux); }
+.carte-lien .pdf { margin-top: 6px; font-weight: 600; color: var(--rouge); }
+.pied { margin-top: 30px; font-size: 14px; color: var(--doux); text-align: center; }
+.imprimer { display: inline-block; margin: 8px 0 0; }
+@media (max-width: 640px) {
+  .etape { grid-template-columns: 1fr; }
+  figure { max-width: 290px; margin: 0 auto; }
+  nav.sommaire ol { columns: 1; }
+}
+@media print {
+  @page { size: A4; margin: 14mm 13mm; }
+  body { background: #fff; font-size: 11pt; }
+  header.titre { padding: 14px 16px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  main { max-width: none; padding: 0; }
+  nav.sommaire, .encart, .tag, .bouton, th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  nav.sommaire { box-shadow: none; border: 1px solid var(--ligne); }
+  h2 { break-after: avoid; margin-top: 18px; }
+  .etape { grid-template-columns: minmax(0, 1fr) 58mm; break-inside: avoid; }
+  figure img { max-height: 118mm; object-fit: cover; object-position: top; border-width: 4px; box-shadow: none; }
+  .sans-impression { display: none !important; }
+  a { color: inherit; text-decoration: none; }
+  .saut { break-before: page; }
+}
